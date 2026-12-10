@@ -24,6 +24,30 @@
           "value": "由于 $Z(P(12,3))=7$，此前声称的结论起点需要修正。猜想给出每个 $n\\ge 13$ 对应的精确零迫数。统一下界 $8$ 将与论文中八个顶点的构造相匹配。"
         }
       },
+      "review": {
+        "boundary_cases": "Thirteen satisfies the premise and twelve lies outside it. Theorem 1 computes the value at twelve as seven. Table 1 stops at twenty, while the target applies also at twenty-one and beyond.",
+        "correspondence": {
+          "conclusion": "The Lean target states equality to eight. For the nonempty family of eligible natural sizes this equality incorporates both attainment and minimality.",
+          "correspondence": "Finite sequential forces give inductive derivations, and a derivation gives a reachable black vertex by realizing its finitely many prerequisite vertices first. The minimum then ranges over exactly the eligible finite seed sets.",
+          "definitions": "Section 1 defines the two vertex layers, the three undirected edge families with cyclic indices, the color-change rule, and the least size of a set that forces all vertices.",
+          "hypotheses": "The sole Lean hypothesis is 13 ≤ n. The fixed step three and this bound imply all of the paper’s domain conditions for generalized Petersen graphs.",
+          "reviewer": "site-review-DhWKbS17NQxNAS7iXyyXt8_N9r-SxezlJPfxaCOXIiI",
+          "scope": "The review covers the full conjecture for step three. The two questions in §5 about general step sizes retain their own source coordinates.",
+          "source_statement": "Arnav Krishnan, arXiv:2607.19412v1, §4, Conjecture 5, p. 4, asks for equality of the zero forcing number to eight for every integer n at least thirteen with inner step three."
+        },
+        "dependencies": "The target imports Mathlib. The source correspondence uses finite simple graphs, finite forcing sequences, and the minimum of a nonempty set of natural cardinalities. The proof candidate imports the separately attributed pinned TrureTuring module.",
+        "domains": "The integer parameter n at least thirteen is identified with its natural-number representative. The graph vertex type is Bool × Fin n, with all indices cyclic and with disjoint layers.",
+        "evidence": {
+          "audit_sha256": "201f6be0e5d2244d4dd1573029a5166d4dbe5278efdb7dc76a997197fa72e12c",
+          "owner_pull_request": 1,
+          "proposal_sha256": "9dfd4fdd1a3bb9fe2db6b629c5a165afb5a7dfcd4487707154ba9aaa72352dbf"
+        },
+        "nonvacuity": "The case n equal to thirteen is admissible, and the full vertex Finset forces every vertex immediately for every admissible size. The set of sizes used by sInf is therefore nonempty.",
+        "preparer": "site-publication-8b5c571e3554f3539ea7030f161d5ab55f9c32d4",
+        "reviewer": "site-review-DhWKbS17NQxNAS7iXyyXt8_N9r-SxezlJPfxaCOXIiI",
+        "source_sha256": "7bbce597d1420e898eb826f93fa4a81bf152719b3053bcf917469d5c8ae5669a",
+        "target_digest": "5d082a114617c271b7508a1ddc00d9859a93d31abf5c6717eb160a187ddab2b7"
+      },
       "source": {
         "authors": [
           "Arnav Krishnan"
@@ -34,7 +58,7 @@
         "revision": "8b5c571e3554f3539ea7030f161d5ab55f9c32d4",
         "sha256": "7bbce597d1420e898eb826f93fa4a81bf152719b3053bcf917469d5c8ae5669a"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "5d082a114617c271b7508a1ddc00d9859a93d31abf5c6717eb160a187ddab2b7"
     }
   }
