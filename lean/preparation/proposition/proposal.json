@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The inner step is fixed at $3$. The condition $n\\ge 13$ is the conjectured range and implies the graph’s defining inequality $3<n/2$.",
+      "id": "domain",
+      "lean_fragment": "  ∀ n : ℕ, 13 ≤ n → KrishnanPetersenThree.zeroForcingNumber (KrishnanPetersenThree.graph n) = 8",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For an integer $n\\ge 13$, let $P(n,3)$ be the simple undirected generalized Petersen graph with disjoint vertex layers $u_0,\\ldots,u_{n-1}$ and $v_0,\\ldots,v_{n-1}$. Its edges are $u_i u_{i+1}$, $u_i v_i$, and $v_i v_{i+3}$ for every $i$, with subscripts taken modulo $n$.",
+      "id": "graph",
+      "lean_fragment": "def KrishnanPetersenThree.graph (n : ℕ) : SimpleGraph (Bool × Fin n) :=\n  SimpleGraph.fromRel fun a b =>\n    (a.1 = false ∧ b.1 = false ∧ b.2.val = (a.2.val + 1) % n) ∨\n    (a.1 = true ∧ b.1 = true ∧ b.2.val = (a.2.val + 3) % n) ∨\n    (a.1 = false ∧ b.1 = true ∧ a.2 = b.2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In a finite graph $G$, start with a set $S$ of black vertices and color all other vertices white.",
+      "id": "seed",
+      "lean_fragment": "| seed {v : V} : v ∈ S → KrishnanPetersenThreeBlack G S v",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A black vertex with exactly one white neighbor can turn that neighbor black.",
+      "id": "force",
+      "lean_fragment": "| force {u w : V} : KrishnanPetersenThreeBlack G S u → G.Adj u w →\n      (∀ x : V, G.Adj u x → x ≠ w → KrishnanPetersenThreeBlack G S x) → KrishnanPetersenThreeBlack G S w",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A set $S$ is a zero forcing set if repeated applications of this rule can turn every vertex black.",
+      "id": "all-vertices",
+      "lean_fragment": "def KrishnanPetersenThree.IsZeroForcing {V : Type*} (G : SimpleGraph V) (S : Set V) : Prop :=\n  ∀ v : V, KrishnanPetersenThreeBlack G S v",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $Z(G)$ for the minimum cardinality of a zero forcing set.",
+      "id": "minimum",
+      "lean_fragment": "noncomputable def KrishnanPetersenThree.zeroForcingNumber {V : Type*} (G : SimpleGraph V) : ℕ :=\n  sInf {k : ℕ | ∃ S : Finset V, S.card = k ∧ KrishnanPetersenThree.IsZeroForcing G (S : Set V)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is $Z(P(n,3))=8$ for every integer $n\\ge 13$?",
+      "id": "equality",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 13 ≤ n → KrishnanPetersenThree.zeroForcingNumber (KrishnanPetersenThree.graph n) = 8",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-8b5c571e3554f3539ea7030f161d5ab55f9c32d4",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target formalizes the exact minimum for every graph in the conjectured range, including the first case at thirteen. The fixed TrureTuring result supplies a proof of that equality.",
+      "credit": "Arnav Krishnan stated Conjecture 5, proved the uniform upper bound in Proposition 4, and reported the exhaustive values in Table 1. TrureTuring contributors supplied the later full formal proof.",
+      "motivation": "The value at twelve is seven, correcting the threshold in the earlier published claim. Krishnan asks whether the value is eight from thirteen onward.",
+      "statement": "For an integer $n\\ge 13$, let $P(n,3)$ be the simple undirected generalized Petersen graph with disjoint vertex layers $u_0,\\ldots,u_{n-1}$ and $v_0,\\ldots,v_{n-1}$. Its edges are $u_i u_{i+1}$, $u_i v_i$, and $v_i v_{i+3}$ for every $i$, with subscripts taken modulo $n$.\n\nIn a finite graph $G$, start with a set $S$ of black vertices and color all other vertices white. A black vertex with exactly one white neighbor can turn that neighbor black. A set $S$ is a zero forcing set if repeated applications of this rule can turn every vertex black. Write $Z(G)$ for the minimum cardinality of a zero forcing set.\n\nIs $Z(P(n,3))=8$ for every integer $n\\ge 13$?",
+      "title": "Krishnan’s Conjecture 5 on the zero forcing number of generalized Petersen graphs P(n,3)"
+    },
+    "zh": {
+      "contribution": "Lean 目标形式化猜想范围内各图的精确零迫数，包含 n 等于十三的起始情形。TrureTuring 的固定声明给出这一等式的完整证明。",
+      "credit": "Arnav Krishnan 提出猜想 5，在命题 4 中证明统一上界，并在表 1 中给出穷举结果。后续的完整形式化证明归于 TrureTuring 贡献者。",
+      "motivation": "当 n 等于十二时，零迫数为七，因而原发表结论的起点需要修正。Krishnan 猜想对每个至少为十三的 n，零迫数恒为八。",
+      "statement": "设整数 $n\\ge 13$。广义彼得森图 $P(n,3)$ 是一个无向简单图，其两层顶点分别为 $u_0,\\ldots,u_{n-1}$ 和 $v_0,\\ldots,v_{n-1}$，两层互不相交。边为每个下标 $i$ 对应的 $u_i u_{i+1}$、$u_i v_i$ 和 $v_i v_{i+3}$，下标均按模 $n$ 计算。\n\n在有限图 $G$ 中，先将集合 $S$ 内的顶点染成黑色，其余顶点染成白色。如果一个黑色顶点恰有一个白色邻点，它就可以将该邻点染黑。若反复应用这条规则能将所有顶点染黑，则称 $S$ 为零迫集。记 $Z(G)$ 为零迫集的最小基数。\n\n是否对每个整数 $n\\ge 13$ 都有 $Z(P(n,3))=8$？",
+      "title": "Krishnan 关于广义彼得森图 P(n,3) 零迫数的猜想 5"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-072202-5521-KrishnanZeroForcingGeneralizedPetersenThree",
+  "review_scope": {
+    "boundary_cases": "Thirteen satisfies the premise and twelve lies outside it. Theorem 1 computes the value at twelve as seven. Table 1 stops at twenty, while the target applies also at twenty-one and beyond.",
+    "correspondence": {
+      "conclusion": "The Lean target states equality to eight. For the nonempty family of eligible natural sizes this equality incorporates both attainment and minimality.",
+      "correspondence": "Finite sequential forces give inductive derivations, and a derivation gives a reachable black vertex by realizing its finitely many prerequisite vertices first. The minimum then ranges over exactly the eligible finite seed sets.",
+      "definitions": "Section 1 defines the two vertex layers, the three undirected edge families with cyclic indices, the color-change rule, and the least size of a set that forces all vertices.",
+      "hypotheses": "The sole Lean hypothesis is 13 ≤ n. The fixed step three and this bound imply all of the paper’s domain conditions for generalized Petersen graphs.",
+      "reviewer": "site-review-DhWKbS17NQxNAS7iXyyXt8_N9r-SxezlJPfxaCOXIiI",
+      "scope": "The review covers the full conjecture for step three. The two questions in §5 about general step sizes retain their own source coordinates.",
+      "source_statement": "Arnav Krishnan, arXiv:2607.19412v1, §4, Conjecture 5, p. 4, asks for equality of the zero forcing number to eight for every integer n at least thirteen with inner step three."
+    },
+    "dependencies": "The target imports Mathlib. The source correspondence uses finite simple graphs, finite forcing sequences, and the minimum of a nonempty set of natural cardinalities. The proof candidate imports the separately attributed pinned TrureTuring module.",
+    "domains": "The integer parameter n at least thirteen is identified with its natural-number representative. The graph vertex type is Bool × Fin n, with all indices cyclic and with disjoint layers.",
+    "nonvacuity": "The case n equal to thirteen is admissible, and the full vertex Finset forces every vertex immediately for every admissible size. The set of sizes used by sInf is therefore nonempty.",
+    "preparer": "site-publication-8b5c571e3554f3539ea7030f161d5ab55f9c32d4",
+    "reviewer": "site-review-DhWKbS17NQxNAS7iXyyXt8_N9r-SxezlJPfxaCOXIiI",
+    "source_sha256": "7bbce597d1420e898eb826f93fa4a81bf152719b3053bcf917469d5c8ae5669a",
+    "target_digest": "5d082a114617c271b7508a1ddc00d9859a93d31abf5c6717eb160a187ddab2b7"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Arnav Krishnan"
+    ],
+    "locator": "§4, Conjecture 5, printed and PDF p. 4. “Z(P(n, 3)) = 8 for every n ≥ 13.” Section 1, p. 1, defines the graph and the color change rule.",
+    "path": "README.md",
+    "prior_credit": "Krishnan proved the upper bound for every n ≥ 9 in Proposition 4 and verified equality for 13 ≤ n ≤ 20 by exhaustive search (Table 1). The fixed TrureTuring declaration D5.S3.Combinatorics.GeneralizedPetersen.ZeroForcingThree.result proves the full conjecture for every n ≥ 13.",
+    "revision": "8b5c571e3554f3539ea7030f161d5ab55f9c32d4",
+    "sha256": "7bbce597d1420e898eb826f93fa4a81bf152719b3053bcf917469d5c8ae5669a"
+  },
+  "source_digest": "7bbce597d1420e898eb826f93fa4a81bf152719b3053bcf917469d5c8ae5669a",
+  "sources": {
+    "README.md": {
+      "sha256": "7bbce597d1420e898eb826f93fa4a81bf152719b3053bcf917469d5c8ae5669a"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- The two layers of P(n,3) use cyclic indices. False denotes the outer layer. -/\ndef KrishnanPetersenThree.graph (n : ℕ) : SimpleGraph (Bool × Fin n) :=\n  SimpleGraph.fromRel fun a b =>\n    (a.1 = false ∧ b.1 = false ∧ b.2.val = (a.2.val + 1) % n) ∨\n    (a.1 = true ∧ b.1 = true ∧ b.2.val = (a.2.val + 3) % n) ∨\n    (a.1 = false ∧ b.1 = true ∧ a.2 = b.2)\n\n/-- Vertices in the closure of the initially black set under the color change rule. -/\ninductive KrishnanPetersenThreeBlack {V : Type*} (G : SimpleGraph V) (S : Set V) : V → Prop\n  | seed {v : V} : v ∈ S → KrishnanPetersenThreeBlack G S v\n  | force {u w : V} : KrishnanPetersenThreeBlack G S u → G.Adj u w →\n      (∀ x : V, G.Adj u x → x ≠ w → KrishnanPetersenThreeBlack G S x) → KrishnanPetersenThreeBlack G S w\n\ndef KrishnanPetersenThree.IsZeroForcing {V : Type*} (G : SimpleGraph V) (S : Set V) : Prop :=\n  ∀ v : V, KrishnanPetersenThreeBlack G S v\n\n/-- The minimum size of a zero forcing set on a finite graph. -/\nnoncomputable def KrishnanPetersenThree.zeroForcingNumber {V : Type*} (G : SimpleGraph V) : ℕ :=\n  sInf {k : ℕ | ∃ S : Finset V, S.card = k ∧ KrishnanPetersenThree.IsZeroForcing G (S : Set V)}\n\n/-- Krishnan's Conjecture 5 in arXiv:2607.19412v1. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 13 ≤ n → KrishnanPetersenThree.zeroForcingNumber (KrishnanPetersenThree.graph n) = 8\n",
+    "state": "preparing",
+    "target_digest": "5d082a114617c271b7508a1ddc00d9859a93d31abf5c6717eb160a187ddab2b7"
+  },
+  "target_id": "proposition"
+}
